@@ -1,5 +1,5 @@
 {
-  "name": "@mana/ui-kit",
+  "name": "@manacommunityapp/ui-kit",
   "version": "0.1.0",
   "private": false,
   "description": "Shared Mana design tokens and UI components for every portal.",
@@ -20,5 +20,17 @@
   },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.1",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "typescript": "~6.0.2",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/manacommunityapp/mana-ui-kit.git"
   }
 }

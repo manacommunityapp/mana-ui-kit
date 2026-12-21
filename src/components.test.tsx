@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { Badge, Button, Card, CardTitle, DataTable, EmptyState, cn } from "./index";
 
-describe("@mana/ui-kit", () => {
+describe("@manacommunityapp/ui-kit", () => {
   it("joins class names and skips falsy values", () => {
     expect(cn("a", false, ["b", null, "c"], undefined)).toBe("a b c");
   });

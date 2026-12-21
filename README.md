@@ -1,4 +1,4 @@
-# @mana/ui-kit
+# @manacommunityapp/ui-kit
 
 Shared Mana design tokens and portal UI components.
 
@@ -6,18 +6,18 @@ Shared Mana design tokens and portal UI components.
 
 ```ts
 // vite.config.ts
-import { createManaViteConfig } from "@mana/config";
+import { createManaViteConfig } from "@manacommunityapp/config";
 export default createManaViteConfig({ portal: "vendor" });
 ```
 
 ```css
 /* src/index.css */
-@import "@mana/config/tailwind.css";
+@import "@manacommunityapp/config/tailwind.css";
 @source "../src/**/*.{ts,tsx}";
-@source "../node_modules/@mana/ui-kit/src/**/*.{ts,tsx}";
+@source "../node_modules/@manacommunityapp/ui-kit/src/**/*.{ts,tsx}";
 ```
 
-Or import the tokens directly: `@import "@mana/ui-kit/tokens.css";`
+Or import the tokens directly: `@import "@manacommunityapp/ui-kit/tokens.css";`
 
 ## Components
 
