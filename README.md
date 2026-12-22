@@ -24,7 +24,7 @@ Or import the tokens directly: `@import "@manacommunityapp/ui-kit/tokens.css";`
 `Button`, `Card` (+ `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`,
 `CardFooter`, `CardSection`), `Badge`, `Input`, `Textarea`, `Select`, `Label`,
 `FormField`, `PageHeader`, `StatCard`, `DataTable`, `Modal`, `EmptyState`,
-`Spinner`, `AppShell` and the `cn` class helper.
+`Spinner`, `AppShell`, `DateField`, `NotificationBanner`, `ProfileSummary` and the `cn` class helper.
 
 - Semantic tokens (`--primary`, `--card`, `--foreground`, …) come from
   `src/styles/tokens.css`; portals can override `--mana-accent*` tokens to
