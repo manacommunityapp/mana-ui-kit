@@ -42,3 +42,42 @@ export type { NotificationBannerProps, NotificationVariant } from "./components/
 
 export { ProfileSummary } from "./components/ProfileSummary";
 export type { ProfileSummaryProps } from "./components/ProfileSummary";
+
+export { AnalyticsChartView } from "./components/AnalyticsChartView";
+export type {
+  AnalyticsChartData,
+  AnalyticsChartSeriesPoint,
+  AnalyticsChartViewProps,
+} from "./components/AnalyticsChartView";
+
+export {
+  AnalyticsHubIndexView,
+  AnalyticsReportPageView,
+  AnalyticsReportView,
+} from "./components/AnalyticsHubView";
+export type {
+  AnalyticsHubIndexViewProps,
+  AnalyticsModulePageSummary,
+  AnalyticsModuleSummary,
+  AnalyticsReportAttention,
+  AnalyticsReportData,
+  AnalyticsReportKpi,
+  AnalyticsReportPageViewProps,
+  AnalyticsReportTable,
+  AnalyticsReportTableColumn,
+  AnalyticsReportViewProps,
+} from "./components/AnalyticsHubView";
+
+export {
+  analyticsTableToCsv,
+  describeAnalyticsChange,
+  formatAnalyticsValue,
+  isoLocalDate,
+  lastAnalyticsDays,
+} from "./lib/analyticsFormat";
+export type {
+  AnalyticsCsvColumn,
+  AnalyticsCsvTable,
+  AnalyticsKpiDelta,
+  AnalyticsUnitValue,
+} from "./lib/analyticsFormat";
