@@ -55,6 +55,12 @@ export {
   AnalyticsReportPageView,
   AnalyticsReportView,
 } from "./components/AnalyticsHubView";
+export { WorkforceSummaryView } from "./components/WorkforceSummaryView";
+export type {
+  WorkforceSummaryEmployee,
+  WorkforceSummaryAssignment,
+  WorkforceSummaryViewProps,
+} from "./components/WorkforceSummaryView";
 export type {
   AnalyticsHubIndexViewProps,
   AnalyticsModulePageSummary,
