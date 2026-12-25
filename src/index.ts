@@ -81,6 +81,23 @@ export {
   isoLocalDate,
   lastAnalyticsDays,
 } from "./lib/analyticsFormat";
+
+export { AcademyWorkspaceView, AcademyGovernanceView } from "./components/AcademyViews";
+export type {
+  AcademyWorkspaceTab,
+  AcademyCategoryView,
+  AcademySessionView,
+  AcademyProgramView,
+  AcademyEnrollmentView,
+  AcademyCertificateView,
+  AcademyInstructorView,
+  AcademyRosterItemView,
+  AcademyTeachingDashboardView,
+  AcademyReviewView,
+  AcademyViewClient,
+  AcademyWorkspaceViewProps,
+  AcademyGovernanceClient,
+} from "./components/AcademyViews";
 export type {
   AnalyticsCsvColumn,
   AnalyticsCsvTable,
