@@ -55,6 +55,8 @@ export {
   AnalyticsReportPageView,
   AnalyticsReportView,
 } from "./components/AnalyticsHubView";
+export { PortalAnalyticsHubView } from "./components/PortalAnalyticsHubView";
+export type { PortalAnalyticsHubClient, PortalAnalyticsHubViewProps } from "./components/PortalAnalyticsHubView";
 export { WorkforceSummaryView } from "./components/WorkforceSummaryView";
 export type {
   WorkforceSummaryEmployee,

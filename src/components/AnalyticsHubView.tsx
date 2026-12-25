@@ -29,7 +29,7 @@ export interface AnalyticsModuleSummary {
   label: string;
   group: string;
   description: string;
-  scope: "COMMUNITY" | "PLATFORM" | "PERSONAL";
+  scope: "COMMUNITY" | "PLATFORM" | "WORKSPACE" | "PERSONAL";
   pages: readonly AnalyticsModulePageSummary[];
 }
 
