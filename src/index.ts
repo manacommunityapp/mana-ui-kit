@@ -106,3 +106,7 @@ export type {
   AnalyticsKpiDelta,
   AnalyticsUnitValue,
 } from "./lib/analyticsFormat";
+
+export { AccessControlView } from "./components/AccessControlView";
+export type { AccessControlClient, AccessControlViewProps } from "./components/AccessControlView";
+export type { AccessAction, AccessModule, AccessPermission, AccessPerson, AccessRole } from "./lib/accessControl";
