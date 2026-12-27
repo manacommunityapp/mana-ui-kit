@@ -1,5 +1,6 @@
 import type { HTMLAttributes, ReactNode } from "react";
 import { cn } from "../lib/cn";
+import { sectionPadding } from "../lib/padding";
 
 export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return (
@@ -14,7 +15,7 @@ export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
 }
 
 export function CardHeader({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn("flex flex-col gap-1 p-5 pb-3", className)} {...props} />;
+  return <div className={cn("flex flex-col gap-1", sectionPadding(className, { all: "p-5", bottom: "pb-3" }), className)} {...props} />;
 }
 
 export function CardTitle({ className, ...props }: HTMLAttributes<HTMLHeadingElement>) {
@@ -26,11 +27,20 @@ export function CardDescription({ className, ...props }: HTMLAttributes<HTMLPara
 }
 
 export function CardContent({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn("p-5 pt-0", className)} {...props} />;
+  return <div className={cn(sectionPadding(className, { all: "p-5", top: "pt-0" }), className)} {...props} />;
 }
 
 export function CardFooter({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn("flex items-center gap-2 border-t border-[var(--border)] p-5 pt-4", className)} {...props} />;
+  return (
+    <div
+      className={cn(
+        "flex items-center gap-2 border-t border-[var(--border)]",
+        sectionPadding(className, { all: "p-5", top: "pt-4" }),
+        className,
+      )}
+      {...props}
+    />
+  );
 }
 
 export interface CardSectionProps {
