@@ -37,6 +37,8 @@ export type { AppShellProps, AppShellNavGroup, AppShellNavItem } from "./compone
 export { UserProfileMenu } from "./components/UserProfileMenu";
 export type { UserProfileMenuProps } from "./components/UserProfileMenu";
 
+export { NavIcon } from "./components/NavIcon";
+
 export { DateField } from "./components/DateField";
 export type { DateFieldProps } from "./components/DateField";
 

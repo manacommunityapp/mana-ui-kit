@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { cn } from "../lib/cn";
+import { NavIcon } from "./NavIcon";
 
 export interface AppShellNavItem {
   id: string;
@@ -97,12 +98,6 @@ function CollapseRailIcon({ collapsed }: { collapsed: boolean }) {
 function itemLabelText(label: ReactNode): string {
   if (typeof label === "string" || typeof label === "number") return String(label);
   return "";
-}
-
-function itemMonogram(label: ReactNode): string {
-  const txt = itemLabelText(label).trim();
-  if (!txt) return "•";
-  return Array.from(txt)[0]?.toUpperCase() || "•";
 }
 
 /**
@@ -277,23 +272,28 @@ export function AppShell({
                             : "text-[var(--foreground)] hover:bg-[var(--muted)]",
                         item.disabled && "pointer-events-none opacity-50",
                       );
+                      const resolvedIcon = item.icon ?? <NavIcon itemId={item.id} />;
                       const content = compact ? (
-                        item.icon ? (
-                          <span className="flex h-4 w-4 items-center justify-center" aria-hidden="true">
-                            {item.icon}
-                          </span>
-                        ) : (
-                          <span className="text-xs font-bold" aria-hidden="true">
-                            {itemMonogram(item.label)}
-                          </span>
-                        )
+                        <span className="flex h-4 w-4 items-center justify-center" aria-hidden="true">
+                          {item.icon ? item.icon : <NavIcon itemId={item.id} />}
+                        </span>
                       ) : (
                         <>
-                          {item.icon ? (
-                            <span className="flex h-4 w-4 shrink-0 items-center justify-center" aria-hidden="true">
-                              {item.icon}
-                            </span>
-                          ) : null}
+                          <span
+                            className={cn(
+                              "flex h-4 w-4 shrink-0 items-center justify-center transition-colors",
+                              isBrandSidebar
+                                ? active
+                                  ? "text-white"
+                                  : "text-[var(--sidebar-foreground)]/70"
+                                : active
+                                  ? "text-[var(--primary)]"
+                                  : "text-[var(--muted-foreground)]",
+                            )}
+                            aria-hidden="true"
+                          >
+                            {resolvedIcon}
+                          </span>
                           <span className="min-w-0 flex-1 truncate text-left">{item.label}</span>
                           {item.badge ? <span className="shrink-0">{item.badge}</span> : null}
                         </>

@@ -113,6 +113,7 @@ describe("@manacommunityapp/ui-kit", () => {
     expect(html).toContain('aria-expanded="true"');
     expect(html).toContain('aria-label="Collapse sidebar"');
     expect(html).toContain('aria-label="Open profile and account menu"');
+    expect(html).toContain('data-nav-icon="home"');
     expect(html).toContain("AR");
     expect(html).toContain("Asha");
     expect(html).toContain("<svg");
