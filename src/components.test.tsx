@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import { Badge, Button, Card, CardTitle, DataTable, DateField, EmptyState, NotificationBanner, ProfileSummary, cn } from "./index";
+import { AppShell, Badge, Button, Card, CardTitle, DataTable, DateField, EmptyState, NotificationBanner, ProfileSummary, cn } from "./index";
 
 describe("@manacommunityapp/ui-kit", () => {
   it("joins class names and skips falsy values", () => {
@@ -70,5 +70,23 @@ describe("@manacommunityapp/ui-kit", () => {
     expect(html).toContain("Mana Resident");
     expect(html).toContain("Community member");
     expect(html).not.toContain("<img");
+  });
+
+  it("renders AppShell with sticky header, SVG menu button, active state, and brand sidebar variant", () => {
+    const html = renderToStaticMarkup(
+      <AppShell
+        brand="Mana"
+        portalName="Test Portal"
+        sidebarVariant="brand"
+        activeItemId="overview"
+        navGroups={[{ id: "main", title: "Main", items: [{ id: "overview", label: "Overview", href: "/" }] }]}
+      >
+        <div>Body</div>
+      </AppShell>,
+    );
+    expect(html).toContain("bg-sidebar");
+    expect(html).toContain("sticky top-0");
+    expect(html).toContain('aria-current="page"');
+    expect(html).toContain("<svg");
   });
 });

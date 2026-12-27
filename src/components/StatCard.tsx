@@ -21,7 +21,7 @@ const TREND_CLASSES: Record<"up" | "down" | "flat", string> = {
 
 export function StatCard({ label, value, helper, icon, trend, className }: StatCardProps) {
   return (
-    <div className={cn("rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-sm", className)}>
+    <div className={cn("card-hover-lift rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-sm", className)}>
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">{label}</p>
