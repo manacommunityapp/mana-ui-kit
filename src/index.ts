@@ -114,6 +114,8 @@ export type {
 
 export { AccessControlView } from "./components/AccessControlView";
 export type { AccessControlClient, AccessControlViewProps } from "./components/AccessControlView";
+export { AuthPanel } from "./components/AuthPanel";
+export type { AuthPanelClient, AuthPanelProps } from "./components/AuthPanel";
 export { MyAccessView } from "./components/AccessRequests";
 export type { AccessRequestsClient, MyAccessClient } from "./components/AccessRequests";
 export type { AccessReviewsClient } from "./components/AccessReviews";
