@@ -34,6 +34,9 @@ export type { SpinnerProps } from "./components/Spinner";
 export { AppShell } from "./components/AppShell";
 export type { AppShellProps, AppShellNavGroup, AppShellNavItem } from "./components/AppShell";
 
+export { UserProfileMenu } from "./components/UserProfileMenu";
+export type { UserProfileMenuProps } from "./components/UserProfileMenu";
+
 export { DateField } from "./components/DateField";
 export type { DateFieldProps } from "./components/DateField";
 

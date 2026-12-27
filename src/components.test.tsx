@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import { AppShell, Badge, Button, Card, CardTitle, DataTable, DateField, EmptyState, NotificationBanner, ProfileSummary, cn } from "./index";
+import { AppShell, Badge, Button, Card, CardTitle, DataTable, DateField, EmptyState, NotificationBanner, ProfileSummary, UserProfileMenu, cn } from "./index";
 
 describe("@manacommunityapp/ui-kit", () => {
   it("joins class names and skips falsy values", () => {
@@ -72,14 +72,36 @@ describe("@manacommunityapp/ui-kit", () => {
     expect(html).not.toContain("<img");
   });
 
-  it("renders AppShell with sticky header, SVG menu button, active state, and brand sidebar variant", () => {
+  it("renders AppShell with sticky header, SVG menu button, active state, collapse rail, and brand sidebar variant", () => {
     const html = renderToStaticMarkup(
       <AppShell
         brand="Mana"
         portalName="Test Portal"
         sidebarVariant="brand"
         activeItemId="overview"
-        navGroups={[{ id: "main", title: "Main", items: [{ id: "overview", label: "Overview", href: "/" }] }]}
+        userMenu={
+          <UserProfileMenu
+            name="Asha Rao"
+            email="asha@example.com"
+            roleLabel="Admin"
+            onLogout={() => {}}
+          />
+        }
+        navGroups={[
+          {
+            id: "main",
+            title: "Main",
+            items: [
+              { id: "overview", label: "Overview", href: "/" },
+              { id: "i2", label: "Two", href: "/2" },
+              { id: "i3", label: "Three", href: "/3" },
+              { id: "i4", label: "Four", href: "/4" },
+              { id: "i5", label: "Five", href: "/5" },
+              { id: "i6", label: "Six", href: "/6" },
+              { id: "i7", label: "Seven", href: "/7" },
+            ],
+          },
+        ]}
       >
         <div>Body</div>
       </AppShell>,
@@ -87,6 +109,28 @@ describe("@manacommunityapp/ui-kit", () => {
     expect(html).toContain("bg-sidebar");
     expect(html).toContain("sticky top-0");
     expect(html).toContain('aria-current="page"');
+    expect(html).toContain('aria-label="Filter navigation menu"');
+    expect(html).toContain('aria-expanded="true"');
+    expect(html).toContain('aria-label="Collapse sidebar"');
+    expect(html).toContain('aria-label="Open profile and account menu"');
+    expect(html).toContain("AR");
+    expect(html).toContain("Asha");
     expect(html).toContain("<svg");
+  });
+
+  it("renders UserProfileMenu trigger with initials and accessible menu attributes", () => {
+    const html = renderToStaticMarkup(
+      <UserProfileMenu
+        name="Mana Admin"
+        email="admin@manacommunityhub.com"
+        roleLabel="Community Admin"
+        onLogout={() => {}}
+      />,
+    );
+    expect(html).toContain('aria-haspopup="menu"');
+    expect(html).toContain('aria-expanded="false"');
+    expect(html).toContain("MA");
+    expect(html).toContain("Mana");
+    expect(html).not.toContain('role="menu"');
   });
 });
