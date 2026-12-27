@@ -100,6 +100,20 @@ function itemLabelText(label: ReactNode): string {
   return "";
 }
 
+export interface NavGroupOpenState {
+  compact: boolean;
+  hasQuery: boolean;
+  hasActive: boolean;
+  defaultOpen?: boolean;
+  override?: boolean;
+}
+
+/** Resolves whether a sidebar group is expanded, letting explicit clicks override defaults and active state. */
+export function isNavGroupOpen({ compact, hasQuery, hasActive, defaultOpen, override }: NavGroupOpenState): boolean {
+  if (compact || hasQuery) return true;
+  return override ?? (hasActive || defaultOpen !== false);
+}
+
 /**
  * Responsive portal shell: collapsible/filterable sidebar + sticky blurred top bar + profile slot.
  * Router-agnostic: provides real anchors by default; pass `onNavigate` to integrate with any router.
@@ -122,7 +136,7 @@ export function AppShell({
   const [mobileOpen, setMobileOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
   const [filterText, setFilterText] = useState("");
-  const [closedGroups, setClosedGroups] = useState<Record<string, boolean>>({});
+  const [groupOverrides, setGroupOverrides] = useState<Record<string, boolean>>({});
   const isBrandSidebar = sidebarVariant === "brand";
 
   const totalItems = useMemo(
@@ -154,8 +168,8 @@ export function AppShell({
       .filter((group) => group.items.length > 0);
   }, [navGroups, query]);
 
-  const toggleGroup = (groupId: string) => {
-    setClosedGroups((prev) => ({ ...prev, [groupId]: !prev[groupId] }));
+  const toggleGroup = (groupId: string, currentlyOpen: boolean) => {
+    setGroupOverrides((prev) => ({ ...prev, [groupId]: !currentlyOpen }));
   };
 
   const sidebarSurface = isBrandSidebar
@@ -229,11 +243,13 @@ export function AppShell({
         ) : (
           visibleGroups.map((group) => {
             const hasActive = group.items.some((item) => item.id === activeItemId);
-            const isOpen =
-              compact ||
-              Boolean(query) ||
-              hasActive ||
-              (group.defaultOpen !== false && !closedGroups[group.id]);
+            const isOpen = isNavGroupOpen({
+              compact,
+              hasQuery: Boolean(query),
+              hasActive,
+              defaultOpen: group.defaultOpen,
+              override: groupOverrides[group.id],
+            });
 
             return (
               <div key={group.id} className="space-y-1">
@@ -241,7 +257,7 @@ export function AppShell({
                   <button
                     type="button"
                     aria-expanded={isOpen}
-                    onClick={() => toggleGroup(group.id)}
+                    onClick={() => toggleGroup(group.id, isOpen)}
                     className={cn(
                       "flex w-full items-center justify-between rounded-md px-3 py-1 text-left text-[11px] font-semibold uppercase tracking-wider transition-colors",
                       isBrandSidebar
@@ -348,7 +364,7 @@ export function AppShell({
 
   return (
     <div className={cn("flex min-h-screen bg-[var(--background)] text-[var(--foreground)]", className)}>
-      <aside className={cn("hidden shrink-0 flex-col transition-[width] duration-200 lg:flex", collapsed ? "w-[72px]" : "w-64", sidebarSurface)}>
+      <aside className={cn("hidden shrink-0 flex-col transition-[width] duration-200 lg:sticky lg:top-0 lg:flex lg:h-screen lg:overflow-hidden", collapsed ? "w-[72px]" : "w-64", sidebarSurface)}>
         <div
           className={cn(
             "flex h-16 items-center border-b",

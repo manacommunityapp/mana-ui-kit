@@ -31,8 +31,8 @@ export type { EmptyStateProps } from "./components/EmptyState";
 export { Spinner } from "./components/Spinner";
 export type { SpinnerProps } from "./components/Spinner";
 
-export { AppShell } from "./components/AppShell";
-export type { AppShellProps, AppShellNavGroup, AppShellNavItem } from "./components/AppShell";
+export { AppShell, isNavGroupOpen } from "./components/AppShell";
+export type { AppShellProps, AppShellNavGroup, AppShellNavItem, NavGroupOpenState } from "./components/AppShell";
 
 export { UserProfileMenu } from "./components/UserProfileMenu";
 export type { UserProfileMenuProps } from "./components/UserProfileMenu";

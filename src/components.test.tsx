@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import { AppShell, Badge, Button, Card, CardTitle, DataTable, DateField, EmptyState, NotificationBanner, ProfileSummary, UserProfileMenu, cn } from "./index";
+import { AppShell, Badge, Button, Card, CardTitle, DataTable, DateField, EmptyState, NotificationBanner, ProfileSummary, UserProfileMenu, cn, isNavGroupOpen } from "./index";
 
 describe("@manacommunityapp/ui-kit", () => {
   it("joins class names and skips falsy values", () => {
@@ -107,6 +107,7 @@ describe("@manacommunityapp/ui-kit", () => {
       </AppShell>,
     );
     expect(html).toContain("bg-sidebar");
+    expect(html).toContain("lg:sticky lg:top-0 lg:flex lg:h-screen");
     expect(html).toContain("sticky top-0");
     expect(html).toContain('aria-current="page"');
     expect(html).toContain('aria-label="Filter navigation menu"');
@@ -117,6 +118,14 @@ describe("@manacommunityapp/ui-kit", () => {
     expect(html).toContain("AR");
     expect(html).toContain("Asha");
     expect(html).toContain("<svg");
+  });
+
+  it("allows collapsing active groups and expanding defaultOpen=false groups", () => {
+    expect(isNavGroupOpen({ compact: false, hasQuery: false, hasActive: true, defaultOpen: true })).toBe(true);
+    expect(isNavGroupOpen({ compact: false, hasQuery: false, hasActive: true, defaultOpen: true, override: false })).toBe(false);
+    expect(isNavGroupOpen({ compact: false, hasQuery: false, hasActive: false, defaultOpen: false })).toBe(false);
+    expect(isNavGroupOpen({ compact: false, hasQuery: false, hasActive: false, defaultOpen: false, override: true })).toBe(true);
+    expect(isNavGroupOpen({ compact: false, hasQuery: true, hasActive: false, defaultOpen: false, override: false })).toBe(true);
   });
 
   it("renders UserProfileMenu trigger with initials and accessible menu attributes", () => {
