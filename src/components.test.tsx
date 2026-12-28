@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import { AppShell, Badge, Button, Card, CardTitle, DataTable, DateField, EmptyState, NotificationBanner, ProfileSummary, UserProfileMenu, cn, isNavGroupOpen } from "./index";
+import { AppShell, Badge, Button, Card, CardTitle, DataTable, DateField, EmptyState, NavIcon, NotificationBanner, ProfileSummary, UserProfileMenu, cn, isNavGroupOpen } from "./index";
 
 describe("@manacommunityapp/ui-kit", () => {
   it("joins class names and skips falsy values", () => {
@@ -142,5 +142,34 @@ describe("@manacommunityapp/ui-kit", () => {
     expect(html).toContain("MA");
     expect(html).toContain("Mana");
     expect(html).not.toContain('role="menu"');
+  });
+
+  it("maps portal nav item ids to specific SVG icons instead of dot fallback", () => {
+    const ids = [
+      "pickup-scanner",
+      "bulk-orders",
+      "commission-rules",
+      "capacity",
+      "gst-khata",
+      "fan-picks",
+      "challenges",
+      "rankings",
+      "feed",
+      "my-teams",
+      "my-auctions",
+      "venues",
+      "interiors",
+      "insta-help",
+      "directory",
+      "assets",
+      "learning",
+      "performance",
+      "recruitment",
+      "org-chart",
+    ];
+    for (const id of ids) {
+      const html = renderToStaticMarkup(<NavIcon itemId={id} />);
+      expect(html, `expected specific icon for ${id}`).not.toContain('data-nav-icon="dot"');
+    }
   });
 });

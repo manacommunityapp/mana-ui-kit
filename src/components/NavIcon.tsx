@@ -30,31 +30,31 @@ type IconKey =
 
 function resolveIconKey(id: string): IconKey {
   const k = id.toLowerCase();
-  if (k === "overview" || k === "home") return "home";
-  if (k.includes("analytics") || k.includes("forecast") || k.includes("report") || k.includes("database")) return "analytics";
+  if (k === "overview" || k === "home" || k.includes("interior")) return "home";
+  if (k.includes("analytics") || k.includes("forecast") || k.includes("report") || k.includes("database") || k.includes("capacity") || k.includes("performance")) return "analytics";
   if (k.includes("audit") || k.includes("log") || k.includes("invoice") || k.includes("gst") || k.includes("khata") || k.includes("material-pass") || k.includes("credential")) return "file";
   if (k.includes("settings") || k.includes("config") || k.includes("flag")) return "settings";
   if (k.includes("search") || k.includes("discover") || k.includes("map")) return "search";
-  if (k.includes("live-scor") || k.includes("tournament") || k.includes("trophy")) return "trophy";
+  if (k.includes("live-scor") || k.includes("tournament") || k.includes("trophy") || k.includes("fan-pick") || k.includes("challenge") || k.includes("ranking") || k.includes("auction")) return "trophy";
   if (k.includes("live") || k.includes("stream")) return "video";
   if (k.includes("health") || k.includes("clinical") || k.includes("diagnostic") || k.includes("wellness") || k.includes("followup") || k.includes("welfare") || k.includes("no-show")) return "heart";
   if (k.includes("ai-chat") || k.includes("sparkle") || k.includes("mkit") || k.includes("tool")) return "sparkles";
-  if (k.includes("social") || k.includes("chat") || k.includes("community-hub") || k.includes("comms") || k.includes("communication") || k.includes("helpdesk") || k.includes("complaint") || k.includes("feedback")) return "message";
+  if (k.includes("social") || k.includes("chat") || k.includes("feed") || k.includes("community-hub") || k.includes("comms") || k.includes("communication") || k.includes("helpdesk") || k.includes("complaint") || k.includes("feedback")) return "message";
   if (k.includes("notice") || k.includes("announcement") || k.includes("alert")) return "bell";
-  if (k.includes("wallet") || k.includes("finance") || k.includes("upi") || k.includes("payment") || k.includes("money") || k.includes("subscription") || k.includes("settlement") || k.includes("insurance") || k.includes("finops")) return "wallet";
+  if (k.includes("wallet") || k.includes("finance") || k.includes("upi") || k.includes("payment") || k.includes("money") || k.includes("subscription") || k.includes("settlement") || k.includes("insurance") || k.includes("finops") || k.includes("commission")) return "wallet";
   if (k.includes("shield") || k.includes("access") || k.includes("role") || k.includes("permission") || k.includes("rbac") || k.includes("kyc") || k.includes("governance") || k.includes("security") || k.includes("turnstile") || k.includes("guard") || k.includes("qa") || k.includes("quality") || k.includes("recovery")) return "shield";
   if (k.includes("gate") || k.includes("visitor") || k.includes("arrival") || k.includes("bus") || k.includes("deliver") || k.includes("parcel") || k.includes("vehicle") || k.includes("parking") || k.includes("travel")) return "truck";
-  if (k.includes("education") || k.includes("academy") || k.includes("academic") || k.includes("lms") || k.includes("school") || k.includes("teacher") || k.includes("parent") || k.includes("student") || k.includes("exam") || k.includes("skill")) return "school";
+  if (k.includes("education") || k.includes("academy") || k.includes("academic") || k.includes("lms") || k.includes("school") || k.includes("teacher") || k.includes("parent") || k.includes("student") || k.includes("exam") || k.includes("skill") || k.includes("learning")) return "school";
   if (k.includes("cart") || k.includes("order") || k.includes("wishlist") || k.includes("bag") || k.includes("procure") || k.includes("fresh") || k.includes("product")) return "bag";
   if (k.includes("market") || k.includes("store") || k.includes("vendor") || k.includes("vertical") || k.includes("bazaar") || k.includes("inventory")) return "store";
   if (k.includes("event") || k.includes("booking") || k.includes("session") || k.includes("attendance") || k.includes("handover") || k.includes("activit") || k.includes("admission") || k.includes("facility") || k.includes("facilit")) return "calendar";
-  if (k.includes("work-order") || k.includes("workorder") || k.includes("service") || k.includes("maintenance") || k.includes("housekeep") || k.includes("request") || k.includes("repair")) return "wrench";
-  if (k.includes("job") || k.includes("career") || k.includes("workforce") || k.includes("hr") || k.includes("staff") || k.includes("technician") || k.includes("crew")) return "briefcase";
-  if (k.includes("communit") || k.includes("organis") || k.includes("organiz") || k.includes("institution") || k.includes("property") || k.includes("household") || k.includes("cpos") || k.includes("campus") || k.includes("tenant")) return "building";
-  if (k.includes("member") || k.includes("user") || k.includes("customer") || k.includes("player") || k.includes("coach") || k.includes("trainer") || k.includes("my-mana") || k.includes("kitty")) return "users";
+  if (k.includes("work-order") || k.includes("workorder") || k.includes("service") || k.includes("maintenance") || k.includes("housekeep") || k.includes("request") || k.includes("repair") || k.includes("insta-help")) return "wrench";
+  if (k.includes("job") || k.includes("career") || k.includes("workforce") || k.includes("hr") || k.includes("staff") || k.includes("technician") || k.includes("crew") || k.includes("asset")) return "briefcase";
+  if (k.includes("communit") || k.includes("organis") || k.includes("organiz") || k.includes("institution") || k.includes("property") || k.includes("household") || k.includes("cpos") || k.includes("campus") || k.includes("tenant") || k.includes("venue")) return "building";
+  if (k.includes("member") || k.includes("user") || k.includes("customer") || k.includes("player") || k.includes("coach") || k.includes("trainer") || k.includes("my-mana") || k.includes("kitty") || k.includes("team") || k.includes("directory") || k.includes("org-chart") || k.includes("recruit")) return "users";
   if (k.includes("arch") || k.includes("module") || k.includes("integration") || k.includes("api") || k.includes("enterprise") || k.includes("platform") || k.includes("ops") || k.includes("terminal") || k.includes("field") || k.includes("cpn")) return "layers";
   if (k.includes("ecosystem") || k.includes("explore") || k.includes("sports")) return "compass";
-  if (k.includes("approv") || k.includes("check")) return "check";
+  if (k.includes("approv") || k.includes("check") || k.includes("pickup")) return "check";
   return "dot";
 }
 
