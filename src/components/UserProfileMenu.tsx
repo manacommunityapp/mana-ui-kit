@@ -139,7 +139,7 @@ export function UserProfileMenu({
         onClick={() => setOpen((prev) => !prev)}
         aria-haspopup="menu"
         aria-expanded={open}
-        aria-label="Open profile and account menu"
+        aria-label={`${firstName}, open profile and account menu`}
         className={cn(
           "flex h-9 items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--card)] p-1 pr-1 shadow-xs transition-colors",
           "hover:border-[var(--mana-border-hover)] hover:bg-[var(--muted)]",
