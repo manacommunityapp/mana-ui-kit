@@ -139,7 +139,6 @@ export function UserProfileMenu({
         onClick={() => setOpen((prev) => !prev)}
         aria-haspopup="menu"
         aria-expanded={open}
-        aria-label={`${firstName}, open profile and account menu`}
         className={cn(
           "flex h-9 items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--card)] p-1 pr-1 shadow-xs transition-colors",
           "hover:border-[var(--mana-border-hover)] hover:bg-[var(--muted)]",
@@ -166,6 +165,7 @@ export function UserProfileMenu({
         <span className="hidden max-w-[110px] truncate text-xs font-semibold text-[var(--foreground)] sm:block">
           {firstName}
         </span>
+        <span className="sr-only">{showAvatar ? `${firstName} ` : " "}profile and account menu</span>
         <ChevronDownIcon open={open} />
       </button>
 
