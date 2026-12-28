@@ -2,7 +2,7 @@ import { useState, type FormEvent, type ReactNode } from "react";
 import { Button } from "./Button";
 import { Card, CardContent } from "./Card";
 import { Input, Select } from "./Input";
-import { NotificationBanner } from "./NotificationBanner";
+import { NotificationBanner, type NotificationVariant } from "./NotificationBanner";
 import { PageHeader } from "./PageHeader";
 
 export interface AuthPanelClient {
@@ -35,6 +35,9 @@ export interface AuthPanelProps {
   signUpTitle?: string;
   signUpDescription?: string;
   signUpNote?: string;
+  /** Optional message displayed above the form (e.g. session expired notice). */
+  notice?: string;
+  noticeVariant?: NotificationVariant;
   footer?: ReactNode;
 }
 
@@ -65,6 +68,8 @@ export function AuthPanel({
   signUpTitle = "Create your Mana account",
   signUpDescription = "Verify your email to register as a Mana member.",
   signUpNote,
+  notice,
+  noticeVariant = "warning",
   footer,
 }: AuthPanelProps) {
   const [mode, setMode] = useState<AuthMode>("login");
@@ -258,6 +263,7 @@ export function AuthPanel({
         <CardContent className="space-y-5 p-6">
           <PageHeader title={headerTitle} description={headerDescription} />
 
+          {!info && !error && notice ? <NotificationBanner variant={noticeVariant}>{notice}</NotificationBanner> : null}
           {info ? <NotificationBanner variant="success">{info}</NotificationBanner> : null}
           {error ? <NotificationBanner variant="error">{error}</NotificationBanner> : null}
 
