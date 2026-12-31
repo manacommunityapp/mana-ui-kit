@@ -120,4 +120,6 @@ export { MyAccessView } from "./components/AccessRequests";
 export type { AccessRequestsClient, MyAccessClient } from "./components/AccessRequests";
 export type { AccessReviewsClient } from "./components/AccessReviews";
 export type { TemporaryRolesClient } from "./components/TemporaryRoles";
+export { NodControlPanel } from "./components/NodControlPanel";
+export type { NodControlPanelProps, NodPanelApproval, NodPanelClient, NodPanelStatus } from "./components/NodControlPanel";
 export type { AccessAction, AccessChange, AccessChangePage, AccessModule, AccessPermission, AccessPerson, AccessRequest, AccessRequestPage, AccessReview, AccessReviewItem, AccessReviewOverview, AccessRole, TemporaryRole } from "./lib/accessControl";
