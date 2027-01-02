@@ -121,6 +121,9 @@ export function PortalAnalyticsHubView({
         emptyMessage={emptyMessage}
         onRetry={() => void loadModules()}
         onOpenModule={(key) => pushAnalytics(`/analytics/${encodeURIComponent(key)}`)}
+        onOpenPage={(modKey, nextPage) =>
+          pushAnalytics(`/analytics/${encodeURIComponent(modKey)}/${encodeURIComponent(nextPage)}`)
+        }
       />
     );
   }
@@ -139,10 +142,13 @@ export function PortalAnalyticsHubView({
     );
   }
 
+  const activeReportPath = `/analytics/${encodeURIComponent(activeModule.key)}/${encodeURIComponent(activePage.key)}`;
+
   return (
     <AnalyticsReportPageView
       module={activeModule}
       page={activePage}
+      modules={modules}
       from={from}
       to={to}
       maxDate={isoLocalDate(new Date())}
@@ -151,8 +157,9 @@ export function PortalAnalyticsHubView({
       fetching={reportLoading}
       error={reportError}
       onBack={() => pushAnalytics("/analytics")}
+      onSelectModule={(nextModule) => pushAnalytics(`/analytics/${encodeURIComponent(nextModule)}`)}
       onSelectPage={(nextPage) => pushAnalytics(`/analytics/${encodeURIComponent(activeModule.key)}/${encodeURIComponent(nextPage)}`)}
-      onChangePeriod={(next) => pushAnalytics(pathname, next.from, next.to, true)}
+      onChangePeriod={(next) => pushAnalytics(activeReportPath, next.from, next.to, true)}
       onRefresh={() => void loadReport()}
       resolveLink={resolveLink ?? (() => null)}
       onNavigateLink={(href) => onNavigate(href)}

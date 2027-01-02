@@ -125,6 +125,26 @@ describe("@manacommunityapp/ui-kit analytics", () => {
       />,
     );
     expect(manySlicesHtml).not.toContain("<circle");
+
+    const funnelHtml = renderToStaticMarkup(
+      <AnalyticsChartView
+        chart={{
+          key: "lead-funnel",
+          title: "Lead Conversion",
+          type: "FUNNEL",
+          unit: "COUNT",
+          series: ["Leads"],
+          points: [
+            { label: "New", values: [200] },
+            { label: "Contacted", values: [120] },
+            { label: "Won", values: [40] },
+          ],
+        }}
+      />,
+    );
+    expect(funnelHtml).toContain("20.0% end-to-end");
+    expect(funnelHtml).toContain("1. New");
+    expect(funnelHtml).toContain("−80");
   });
 
   it("renders AnalyticsHubIndexView grouped modules and AnalyticsReportPageView report sections", () => {
@@ -137,20 +157,32 @@ describe("@manacommunityapp/ui-kit analytics", () => {
         scope: "COMMUNITY" as const,
         pages: [{ key: "visitors", label: "Visitors", description: "Entries, exits and refusals" }],
       },
+      {
+        key: "payments",
+        label: "Payments",
+        group: "Finance",
+        description: "Collections and settlements",
+        scope: "COMMUNITY" as const,
+        pages: [{ key: "overview", label: "Overview", description: "Gateway mix" }],
+      },
     ];
     const indexHtml = renderToStaticMarkup(
-      <AnalyticsHubIndexView modules={modules} onOpenModule={() => {}} />,
+      <AnalyticsHubIndexView modules={modules} onOpenModule={() => {}} onOpenPage={() => {}} />,
     );
     expect(indexHtml).toContain("Security");
     expect(indexHtml).toContain("Gate and visitors");
+    expect(indexHtml).toContain("All (2)");
+    expect(indexHtml).toContain("report views");
 
     const reportHtml = renderToStaticMarkup(
       <AnalyticsReportPageView
         module={modules[0]}
         page={modules[0].pages[0]}
+        modules={modules}
         from="2026-12-01"
         to="2026-12-24"
         maxDate="2026-12-24"
+        onSelectModule={() => {}}
         onSelectPage={() => {}}
         onChangePeriod={() => {}}
         resolveLink={(link) => (link === "/visitors" ? "/visitor-entry" : null)}
