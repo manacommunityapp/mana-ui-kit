@@ -2,7 +2,8 @@ import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { Badge } from "./Badge";
 import { Button } from "./Button";
 import { Card, CardContent } from "./Card";
-import { Input } from "./Input";
+import { Input, Select } from "./Input";
+import { Modal } from "./Modal";
 import { NotificationBanner } from "./NotificationBanner";
 
 export interface NodPanelStatus {
@@ -25,11 +26,31 @@ export interface NodPanelApproval {
   createdAt: string;
 }
 
+export interface NodPanelModuleOption {
+  moduleKey: string;
+  label: string;
+  workflowSlug: string;
+  defaultSummary?: string;
+  trustCheckDefaults?: {
+    financialImpactInr?: number;
+    broadcastsToCommunity?: boolean;
+    mutatesLegalOrKyc?: boolean;
+    isClinicalOrEmergency?: boolean;
+    isDestructive?: boolean;
+  };
+}
+
 export interface NodPanelClient {
   readonly nodPublicUrl: string;
   getStatus(): Promise<NodPanelStatus>;
   listApprovals(filter?: { status?: NodPanelApproval["status"]; appId?: string }): Promise<NodPanelApproval[]>;
-  dispatchTask(req: { appId?: string; workflowSlug?: string; prompt?: string }): Promise<{
+  dispatchTask(req: {
+    appId?: string;
+    workflowSlug?: string;
+    prompt?: string;
+    payload?: Record<string, unknown>;
+    trustCheck?: Record<string, unknown>;
+  }): Promise<{
     status: "success" | "approval_required" | "unavailable" | "error";
     workflowId: string;
     message?: string;
@@ -47,6 +68,8 @@ export interface NodControlPanelProps {
   portalName: string;
   skillName: string;
   defaultWorkflow?: string;
+  activeModule?: NodPanelModuleOption | null;
+  modules?: readonly NodPanelModuleOption[];
   reviewerName?: string;
   guardrails?: readonly string[];
 }
@@ -57,14 +80,30 @@ export function NodControlPanel({
   portalName,
   skillName,
   defaultWorkflow,
+  activeModule = null,
+  modules = [],
   reviewerName,
   guardrails = [],
 }: NodControlPanelProps) {
   const [status, setStatus] = useState<NodPanelStatus | null>(null);
   const [approvals, setApprovals] = useState<NodPanelApproval[]>([]);
+  const [selectedModuleKey, setSelectedModuleKey] = useState<string>(activeModule?.moduleKey ?? "");
   const [prompt, setPrompt] = useState("");
   const [busy, setBusy] = useState(false);
   const [banner, setBanner] = useState<{ variant: "info" | "success" | "warning" | "error"; text: string } | null>(null);
+
+  useEffect(() => {
+    if (activeModule?.moduleKey) {
+      setSelectedModuleKey(activeModule.moduleKey);
+    }
+  }, [activeModule?.moduleKey]);
+
+  const currentModule =
+    modules.find((m) => m.moduleKey === selectedModuleKey) ??
+    (selectedModuleKey && activeModule?.moduleKey === selectedModuleKey ? activeModule : activeModule) ??
+    null;
+
+  const resolvedWorkflow = currentModule?.workflowSlug || defaultWorkflow;
 
   const refresh = useCallback(async () => {
     const nextStatus = await client.getStatus();
@@ -92,8 +131,14 @@ export function NodControlPanel({
     try {
       const res = await client.dispatchTask({
         appId,
-        workflowSlug: defaultWorkflow,
+        workflowSlug: resolvedWorkflow,
         prompt: prompt.trim(),
+        payload: currentModule ? { moduleKey: currentModule.moduleKey, moduleLabel: currentModule.label } : undefined,
+        trustCheck: {
+          actionKey: currentModule?.moduleKey || resolvedWorkflow || appId,
+          summary: prompt.trim(),
+          ...(currentModule?.trustCheckDefaults ?? {}),
+        },
       });
       if (res.status === "approval_required") {
         setBanner({ variant: "warning", text: `Paused by Trust Check (${res.approval?.id ?? "pending"}). Approve below before execution.` });
@@ -139,6 +184,7 @@ export function NodControlPanel({
             <h2 className="text-base font-semibold text-[var(--foreground)]">Nod Agent &amp; Trust Checks</h2>
             <p className="text-xs text-[var(--muted-foreground)]">
               {portalName} · Skill: <span className="font-mono">{skillName}</span>
+              {currentModule ? <> · Module: <span className="font-semibold">{currentModule.label}</span></> : null}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-1.5">
@@ -157,11 +203,36 @@ export function NodControlPanel({
           </div>
         </div>
 
+        {modules.length > 0 ? (
+          <div className="flex flex-wrap items-center gap-2">
+            <label className="text-xs font-medium text-[var(--muted-foreground)]" htmlFor={`nod-mod-${appId}`}>
+              Module workflow
+            </label>
+            <Select
+              id={`nod-mod-${appId}`}
+              className="max-w-xs text-xs"
+              value={currentModule?.moduleKey ?? ""}
+              onChange={(event) => setSelectedModuleKey(event.target.value)}
+              disabled={busy}
+            >
+              {modules.map((mod) => (
+                <option key={mod.moduleKey} value={mod.moduleKey}>
+                  {mod.label} ({mod.workflowSlug})
+                </option>
+              ))}
+            </Select>
+          </div>
+        ) : null}
+
         {banner ? <NotificationBanner variant={banner.variant}>{banner.text}</NotificationBanner> : null}
 
         <form className="flex flex-col gap-2 sm:flex-row" onSubmit={(event) => void onDispatch(event)}>
           <Input
-            placeholder={`Ask Nod to run a ${portalName} task or draft a workflow…`}
+            placeholder={
+              currentModule?.defaultSummary
+                ? `${currentModule.label}: ${currentModule.defaultSummary}`
+                : `Ask Nod to run a ${portalName} task or draft a workflow…`
+            }
             value={prompt}
             onChange={(event) => setPrompt(event.target.value)}
             disabled={busy}
@@ -209,5 +280,49 @@ export function NodControlPanel({
         ) : null}
       </CardContent>
     </Card>
+  );
+}
+
+export interface NodModuleDrawerButtonProps extends NodControlPanelProps {
+  variant?: "floating" | "inline";
+  buttonLabel?: string;
+}
+
+/**
+ * Compact header or floating button that opens a route-aware Nod Control Panel modal
+ * so every module page in any portal has direct Nod AI & Trust Check access.
+ */
+export function NodModuleDrawerButton({
+  variant = "floating",
+  buttonLabel,
+  ...panelProps
+}: NodModuleDrawerButtonProps) {
+  const [open, setOpen] = useState(false);
+  const label = buttonLabel || (panelProps.activeModule ? `Nod AI · ${panelProps.activeModule.label}` : "Nod AI");
+
+  return (
+    <>
+      <Button
+        type="button"
+        size="sm"
+        variant={variant === "floating" ? "primary" : "outline"}
+        className={
+          variant === "floating"
+            ? "fixed bottom-5 right-5 z-40 rounded-full shadow-lg"
+            : undefined
+        }
+        onClick={() => setOpen(true)}
+      >
+        {label}
+      </Button>
+      <Modal
+        open={open}
+        onClose={() => setOpen(false)}
+        title={`Nod AI Assistant — ${panelProps.activeModule?.label ?? panelProps.portalName}`}
+        className="max-w-3xl"
+      >
+        <NodControlPanel {...panelProps} />
+      </Modal>
+    </>
   );
 }
